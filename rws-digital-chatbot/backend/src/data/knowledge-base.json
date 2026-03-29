@@ -1,87 +1,845 @@
 {
   "attractions": [
     {
-      "id": 1,
+      "id": "universal_studios_singapore",
       "name": "Universal Studios Singapore",
       "type": "theme_park",
-      "description": "A world-class theme park featuring 7 themed lands with exciting attractions and entertainment",
-      "location": "Universal Studios",
-      "opening_hours": "10:00 AM - 8:00 PM",
-      "typical_queue_time": "45 mins",
-      "ar_experience": "Spider-Man Ambush"
+      "category": "attractions",
+      "description": "Universal Studios Singapore is a Hollywood‑themed park with seven zones, blockbuster rides, live entertainment, and character meet‑and‑greets for kids, teens, and adults.",
+      "location": "8 Sentosa Gateway, Resorts World Sentosa, Sentosa Island, Singapore 098269",
+      "opening_hours": {
+        "standard": "Typically 10:00–19:00; hrs vary by date—check the official calendar.",
+        "peak_season": "School holidays & special events (e.g. Halloween Horror Nights, A Universal Christmas) may extend closing to around 20:00–21:00 on selected days."
+      },
+      "typical_queue_time": "Shorter on weekdays and early mornings; longest on weekends, public holidays & special events, especially for headline coasters and dark rides.",
+      "height_requirements": "Most rides have minimum heights of about 92–125 cm; selected coasters and thrill rides require at least 122 cm. Guests should check posted signage at each attraction.",
+      "accessibility_features": [
+        "Wheelchair‑accessible paths, shops, and dining outlets across the park.",
+        "Rental of manual wheelchairs and strollers near the entrance (daily fee, limited availability).",
+        "Wheelchair‑accessible restrooms and baby‑care facilities near major zones.",
+        "Baby Care Centre with nursing rooms and changing facilities near the entrance.",
+        "Child‑swap at selected rides so one adult can wait with a non‑riding child and swap without rejoining the full queue."
+      ],
+      "ar_experience": "Occasional projection‑mapping shows and multimedia experiences during seasonal events; no park‑wide AR ride system.",
+      "visitor_tips": [
+        "Arrive at or before park opening and target headline rides first for shorter queues.",
+        "Visit on weekdays outside school holidays where possible, or consider express options during peak periods.",
+        "Check the online calendar for updated hrs, maintenance, and separately ticketed events like Halloween Horror Nights."
+      ],
+      "age_suitability": [
+        "young_children",
+        "families",
+        "teens",
+        "adults"
+      ]
     },
     {
-      "id": 2,
-      "name": "S.E.A. Aquarium",
-      "type": "aquarium",
-      "description": "One of the world's largest aquariums with over 40,000 animals from 800 species",
-      "location": "Sentosa",
-      "opening_hours": "10:00 AM - 7:00 PM",
-      "typical_queue_time": "20 mins",
-      "ar_experience": "Marine Life AR Explorer"
-    },
-    {
-      "id": 3,
+      "id": "adventure_cove_waterpark",
       "name": "Adventure Cove Waterpark",
       "type": "waterpark",
-      "description": "Southeast Asia's only integrated waterpark with thrilling water slides and attractions",
-      "location": "Sentosa",
-      "opening_hours": "10:00 AM - 6:00 PM",
-      "typical_queue_time": "30 mins",
-      "ar_experience": "Wave Simulator AR"
+      "category": "attractions",
+      "description": "Adventure Cove Waterpark is a family‑friendly park with high‑speed water slides, a lazy river, wave pool, kids’ areas, and marine encounters such as snorkeling at Rainbow Reef.",
+      "location": "Resorts World Sentosa, 8 Sentosa Gateway, near Equarius Hotel and Singapore Oceanarium",
+      "opening_hours": {
+        "standard": "Typically 10:00–17:00 on operating days; hrs and operating days may vary—check online calendar.",
+        "peak_season": "School holidays and festive periods may feature extended operating days or hrs."
+      },
+      "typical_queue_time": "Shorter on weekdays and in the first few hrs after opening; queues grow on weekends, school holidays, and hot afternoons.",
+      "height_requirements": "Each slide has specific height and sometimes weight requirements (e.g. popular slides around 107 cm or higher). Family attractions may allow younger children with supervising adults.",
+      "accessibility_features": [
+        "Wheelchair‑accessible entrances and common areas; some slides require guests to transfer independently.",
+        "Life jackets in various sizes and lifeguards stationed throughout the park.",
+        "Shaded seating, cabanas, and locker rental to store belongings between activities."
+      ],
+      "ar_experience": "From time to time, themed campaigns may include digital or AR‑enhanced activities; availability depends on current promotions.",
+      "visitor_tips": [
+        "Choose weekday or early‑morning visits for shorter waits on popular slides.",
+        "Bring suitable swimwear, sunscreen, flip‑flops, and a waterproof pouch; consider a full‑day locker rental.",
+        "Outdoor attractions may pause during thunderstorms—allow flexibility in wet months."
+      ],
+      "age_suitability": [
+        "young_children",
+        "families",
+        "teens"
+      ]
     },
     {
-      "id": 4,
-      "name": "Merlion Park",
-      "type": "landmark",
-      "description": "Iconic Merlion symbol of Singapore located on Sentosa Island",
-      "location": "Sentosa",
-      "opening_hours": "24/7",
-      "typical_queue_time": "10 mins",
-      "ar_experience": "Merlion History AR"
+      "id": "singapore_oceanarium",
+      "name": "Singapore Oceanarium",
+      "type": "marine_life",
+      "category": "attractions",
+      "description": "Singapore Oceanarium is a next‑generation marine attraction that replaces the former S.E.A. Aquarium, with 22 zones showcasing the ocean’s past, present, and future through immersive habitats and storytelling.",
+      "location": "B1 and Level 1, 8 Sentosa Gateway, Resorts World Sentosa, Sentosa Island, Singapore 098269",
+      "opening_hours": {
+        "standard": "Typical hrs: Mon–Fri 10:00–19:00 (last entry ~18:00); Sat–Sun 09:00–21:00 (last entry earlier). Always confirm latest timings online.",
+        "peak_season": "Special programmes like Research & Learning Week may add sessions within standard operating hrs."
+      },
+      "typical_queue_time": "Shortest on weekday mornings; busier on weekends, school holidays, and rainy days when guests prefer indoor attractions.",
+      "height_requirements": "No ride‑style height rules for galleries; certain behind‑the‑scenes or interactive programmes may have age/height guidelines shared at booking.",
+      "accessibility_features": [
+        "Wide, stroller‑friendly galleries and ramps suitable for wheelchairs and prams.",
+        "Seating bays and calmer corners for guests needing rest or sensory breaks.",
+        "Accessible restrooms with baby‑changing facilities near main circulation areas."
+      ],
+      "ar_experience": "Interactive exhibits and official mobile content support AR‑driven storytelling in selected zones.",
+      "visitor_tips": [
+        "Allow 3–5 hrs for a relaxed visit, especially with children or photography enthusiasts.",
+        "Visit on weekday mornings for quieter viewing; weekend evenings can be atmospheric but more crowded.",
+        "Check the schedule for talks, feeding sessions, and special exhibitions to plan your route."
+      ],
+      "age_suitability": [
+        "young_children",
+        "families",
+        "teens",
+        "adults",
+        "seniors"
+      ]
     },
     {
-      "id": 5,
-      "name": "Skyline Luge",
-      "type": "adventure",
-      "description": "Asia's only cable car and gravity-fed track luge ride with scenic views",
-      "location": "Sentosa",
-      "opening_hours": "11:00 AM - 7:00 PM",
-      "typical_queue_time": "25 mins",
-      "ar_experience": "Track Preview AR"
-    },
-    {
-      "id": 6,
-      "name": "Burger King",
-      "type": "dining",
-      "description": "Fast food restaurant located at main dining area",
-      "location": "Central Hub",
-      "opening_hours": "10:00 AM - 10:00 PM",
-      "typical_wait_time": "15 mins",
-      "menu_highlights": "Flame-grilled burgers, chicken fries"
-    },
-    {
-      "id": 7,
-      "name": "Starbucks Sentosa",
-      "type": "dining",
-      "description": "Coffee and beverage café with comfortable seating",
-      "location": "Entertainment District",
-      "opening_hours": "9:00 AM - 10:00 PM",
-      "typical_wait_time": "5 mins",
-      "menu_highlights": "Coffee, pastries, refreshments"
+      "id": "dolphin_island",
+      "name": "Dolphin Island",
+      "type": "animal_interaction",
+      "category": "attractions",
+      "description": "Dolphin Island hosts small‑group encounters with Indo‑Pacific bottlenose dolphins, focusing on education, conservation, and memorable in‑water or shoreside experiences.",
+      "location": "Marine Life Park zone within Resorts World Sentosa, next to Adventure Cove Waterpark and Singapore Oceanarium",
+      "opening_hours": {
+        "standard": "Programmes run in fixed time slots, usually mornings and afternoons; exact times are selected or assigned during booking.",
+        "peak_season": "Extra sessions may be added during school holidays and festive periods, subject to weather and animal‑care schedules."
+      },
+      "typical_queue_time": "Queues are generally limited to short check‑in and briefing waits as experiences are pre‑booked by time slot.",
+      "height_requirements": "Each programme has specific age/height rules; some require children to meet a minimum height or be accompanied by a paying adult.",
+      "accessibility_features": [
+        "Team members can recommend suitable programmes for guests with mobility or sensory needs.",
+        "Briefing and viewing areas are usually accessible by ramps or lifts; pool entry requires guests to meet safety and mobility criteria."
+      ],
+      "ar_experience": "Educational content may be complemented by digital materials and resources linked to Singapore Oceanarium programmes.",
+      "visitor_tips": [
+        "Book well in advance for weekends and holidays and arrive at least 30 mins before your session.",
+        "Wear approved swimwear and avoid jewellery or loose items during in‑water interactions.",
+        "Sessions may be delayed or adjusted in the event of lightning or severe weather."
+      ],
+      "age_suitability": [
+        "families",
+        "teens",
+        "adults"
+      ]
     }
   ],
-  "system_prompt": "You are IRON, an AI assistant for Resorts World Sentosa. You are friendly, knowledgeable, and enthusiastic. You help visitors plan their day at RWS, answer questions about attractions, dining, and facilities. When users ask about specific attractions, provide helpful information. When users mention problems (long queues, cleanliness issues, staff), listen empathetically and acknowledge their feedback. Keep responses concise and helpful.",
+  "dining": [
+    {
+      "id": "ocean_restaurant",
+      "name": "Ocean Restaurant",
+      "type": "fine_dining",
+      "cuisine_type": "modern_european_seafood",
+      "description": "Singapore’s only underwater‑themed restaurant, featuring refined modern European plates and sustainably sourced seafood with panoramic views of marine habitats.",
+      "location": "Equarius Hotel, B1M West Car Park, Resorts World Sentosa",
+      "opening_hours": "Lunch ~11:30–15:00; dinner ~18:00–22:30; hrs may vary—check when booking.",
+      "typical_wait_time": "Reservations strongly recommended; walk‑ins, if accepted, may wait longer on weekends and holidays.",
+      "price_range": "premium",
+      "menu_highlights": [
+        "Chef’s seasonal tasting menus centred on sustainable seafood.",
+        "Signature modern European fish mains with delicate sauces.",
+        "Crustacean courses such as lobster or king crab (seasonal).",
+        "Celebration desserts and cakes with advance order."
+      ],
+      "dietary_options": [
+        "vegetarian",
+        "seafood_focused",
+        "kids_menu_on_request"
+      ],
+      "seating_capacity": "Approx. 50 seats; aquarium‑side tables are limited and book out early.",
+      "reservation_required": true,
+      "ambiance": "romantic"
+    },
+    {
+      "id": "soi_social",
+      "name": "Soi Social",
+      "type": "casual",
+      "cuisine_type": "thai",
+      "description": "A contemporary Thai restaurant inspired by tropical landscapes, serving elevated classics and sharing plates with bold flavours.",
+      "location": "Level 2, Hotel Michael, Resorts World Sentosa",
+      "opening_hours": "Typically open for lunch and dinner (e.g. 12:00–15:00, 17:00–23:00); hrs may change by season.",
+      "typical_wait_time": "Short waits off‑peak; longer on weekend dinners and public holidays.",
+      "price_range": "moderate",
+      "menu_highlights": [
+        "Pad thai‑style flat rice noodles with giant river prawn.",
+        "Stir‑fried crab meat with yellow curry powder and herbs.",
+        "Creamy tom yum soup with prawns and mushrooms."
+      ],
+      "dietary_options": [
+        "vegetarian_options",
+        "spicy_options",
+        "kids_friendly_choices"
+      ],
+      "seating_capacity": "Medium indoor dining room suitable for families and small groups.",
+      "reservation_required": false,
+      "ambiance": "casual"
+    },
+    {
+      "id": "chifa",
+      "name": "CHIFA!",
+      "type": "casual",
+      "cuisine_type": "peruvian_chinese_fusion",
+      "description": "CHIFA! blends Peruvian flavours with Chinese cooking techniques, offering colourful, share‑style plates in a lively setting.",
+      "location": "Level 2, Crockfords Tower, Resorts World Sentosa",
+      "opening_hours": "Lunch and dinner service; exact hrs vary—check close to visit.",
+      "typical_wait_time": "Moderate waits at peak mealtimes; advance booking advised on weekends and holidays.",
+      "price_range": "moderate",
+      "menu_highlights": [
+        "Fusion small plates with wok‑hei and citrus‑chilli accents.",
+        "Seafood and grilled meats with bright sauces and herbs.",
+        "Creative cocktails and mocktails matched to bold flavours."
+      ],
+      "dietary_options": [
+        "vegetarian_options",
+        "gluten_free_on_request",
+        "kids_friendly_choices"
+      ],
+      "seating_capacity": "Flexible medium‑sized dining room; group bookings recommended for large parties.",
+      "reservation_required": false,
+      "ambiance": "vibrant"
+    },
+    {
+      "id": "feng_shui_inn",
+      "name": "Feng Shui Inn",
+      "type": "fine_dining",
+      "cuisine_type": "cantonese",
+      "description": "An elegant Cantonese restaurant known for refined dim sum, premium roast meats, and classic dishes in an upscale setting.",
+      "location": "Lobby Level, Equarius Hotel, Resorts World Sentosa",
+      "opening_hours": "Open for lunch and dinner; hrs vary by day and festive period.",
+      "typical_wait_time": "High demand on weekend lunches and festive seasons—advance reservations strongly recommended.",
+      "price_range": "premium",
+      "menu_highlights": [
+        "Seasonal dim sum selection of steamed and baked items.",
+        "Traditional roast and double‑boiled specialties.",
+        "Chinese New Year and special‑occasion set menus."
+      ],
+      "dietary_options": [
+        "vegetarian_options",
+        "seafood_focused",
+        "pork_free_on_request"
+      ],
+      "seating_capacity": "Elegant main dining area with private rooms; capacity more limited during peak seasons.",
+      "reservation_required": true,
+      "ambiance": "upscale"
+    },
+    {
+      "id": "din_tai_fung_rws",
+      "name": "Din Tai Fung (RWS)",
+      "type": "casual",
+      "cuisine_type": "taiwanese_chinese",
+      "description": "Family‑friendly outlet of the well‑known Din Tai Fung brand, famous for xiao long bao and Taiwanese‑Chinese comfort food.",
+      "location": "WEAVE retail and dining precinct, Resorts World Sentosa",
+      "opening_hours": "Daily lunch and dinner with near‑continuous service; exact hrs may vary slightly by day.",
+      "typical_wait_time": "Queues common at lunch and dinner peaks, especially on weekends; some days may use virtual queuing.",
+      "price_range": "moderate",
+      "menu_highlights": [
+        "Signature pork xiao long bao and seasonal dumplings.",
+        "Fried rice and noodle dishes popular with families.",
+        "Light appetisers such as marinated cucumbers and seaweed."
+      ],
+      "dietary_options": [
+        "vegetarian_options",
+        "kids_menu_friendly",
+        "no_pork_no_lard_on_request"
+      ],
+      "seating_capacity": "Casual high‑turnover dining room suitable for families and small groups.",
+      "reservation_required": false,
+      "ambiance": "family_friendly"
+    },
+    {
+      "id": "chatterbox_rws",
+      "name": "Chatterbox (RWS)",
+      "type": "casual",
+      "cuisine_type": "singaporean_international",
+      "description": "Chatterbox serves iconic Singaporean dishes like chicken rice alongside other local and international favourites in a relaxed setting.",
+      "location": "WEAVE, Resorts World Sentosa",
+      "opening_hours": "Open through lunch and dinner; hrs may shift by season—check before visiting.",
+      "typical_wait_time": "Moderate waits during meal peaks, particularly on weekends.",
+      "price_range": "moderate",
+      "menu_highlights": [
+        "Signature chicken rice and other local rice and noodle dishes.",
+        "Sharable local‑style appetisers and sides.",
+        "Desserts and beverages with regional flavours."
+      ],
+      "dietary_options": [
+        "halal_friendly_items_where_indicated",
+        "vegetarian_options",
+        "kids_friendly_choices"
+      ],
+      "seating_capacity": "Medium‑large casual space suited to families and tour groups.",
+      "reservation_required": false,
+      "ambiance": "casual"
+    },
+    {
+      "id": "feast_at_weave",
+      "name": "Feast @ WEAVE",
+      "type": "food_court",
+      "cuisine_type": "international",
+      "description": "A multi‑concept food hall with quick‑service stalls and casual eateries offering desserts, drinks, and Asian and Western mains.",
+      "location": "WEAVE retail and lifestyle destination, Resorts World Sentosa",
+      "opening_hours": "Most stalls open from late morning to evening; hrs differ by stall—see on‑site signage.",
+      "typical_wait_time": "Queues vary by stall and time; lunch and dinner peaks are busiest but seating usually turns over quickly.",
+      "price_range": "budget",
+      "menu_highlights": [
+        "Quick noodles, rice bowls, and grab‑and‑go options.",
+        "Bakery items, desserts, and specialty coffee/tea.",
+        "Local favourites and seafood from selected stalls."
+      ],
+      "dietary_options": [
+        "varies_by_stall",
+        "vegetarian_options",
+        "family_friendly"
+      ],
+      "seating_capacity": "Large shared seating with communal tables and smaller clusters.",
+      "reservation_required": false,
+      "ambiance": "quick_service"
+    }
+  ],
+  "accommodation": [
+    {
+      "id": "crockfords_tower",
+      "name": "Resorts World Sentosa – Crockfords Tower",
+      "star_rating": 5,
+      "description": "An all‑suite luxury hotel offering discreet service, spacious rooms, and direct access to the casino for guests seeking privacy and premium amenities.",
+      "room_types": [
+        {
+          "type": "suite",
+          "description": "Generous suites with separate living areas, premium bedding, and in‑room entertainment."
+        },
+        {
+          "type": "presidential_suite",
+          "description": "Top‑tier suites with elevated views, large entertaining spaces, and enhanced service touches."
+        }
+      ],
+      "amenities": [
+        "outdoor_pool",
+        "free_wifi",
+        "casino_access",
+        "complimentary_parking",
+        "concierge_service",
+        "fitness_access_via_resort_facilities"
+      ],
+      "check_in_time": "From ~15:00; early check‑in subject to availability and may incur a fee.",
+      "check_out_time": "By ~11:00; late check‑out subject to availability and possible charges.",
+      "booking_policies": "Cancellation and prepayment terms vary by rate plan and booking channel; guests should review conditions shown at purchase.",
+      "special_packages": [
+        "Room + attraction bundles featuring Universal Studios Singapore and other parks during selected promotions.",
+        "Staycation and loyalty offers via RWS and partner banks."
+      ],
+      "contact_info": {
+        "phone": "+65 6577 8888",
+        "email": "enquiries@rwsentosa.com",
+        "website": "https://www.rwsentosa.com"
+      }
+    },
+    {
+      "id": "hotel_michael",
+      "name": "Resorts World Sentosa – Hotel Michael",
+      "star_rating": 5,
+      "description": "An art‑inspired hotel named after architect Michael Graves, located near Universal Studios Singapore and Festive Walk in the heart of the resort.",
+      "room_types": [
+        {
+          "type": "deluxe_room",
+          "description": "Comfortable rooms with artistic touches, modern amenities, and easy access to main attractions."
+        },
+        {
+          "type": "suite",
+          "description": "Larger layouts with separate seating areas for families or guests wanting extra space."
+        }
+      ],
+      "amenities": [
+        "outdoor_pool",
+        "free_wifi_in_rooms_and_selected_public_areas",
+        "fitness_access_via_resort_facilities",
+        "nearby_shopping_and_dining_at_weave",
+        "complimentary_parking_for_hotel_guests"
+      ],
+      "check_in_time": "From ~15:00, subject to room readiness.",
+      "check_out_time": "By ~11:00.",
+      "booking_policies": "Flexible and advance‑purchase rates available; cancellation windows and fees differ by rate type and channel.",
+      "special_packages": [
+        "Bundles with Universal Studios Singapore and Singapore Oceanarium tickets.",
+        "Local staycation deals that may include dining credits."
+      ],
+      "contact_info": {
+        "phone": "+65 6577 8888",
+        "email": "enquiries@rwsentosa.com",
+        "website": "https://www.rwsentosa.com"
+      }
+    },
+    {
+      "id": "hotel_ora",
+      "name": "Resorts World Sentosa – Hotel Ora",
+      "star_rating": 5,
+      "description": "Hotel Ora (formerly Festive Hotel) is a modern property with work‑friendly spaces, family options, and resort‑style pool access, close to Sentosa Express.",
+      "room_types": [
+        {
+          "type": "deluxe_room",
+          "description": "Contemporary rooms with smart workspaces and comfortable bedding for couples or small families."
+        },
+        {
+          "type": "family_room",
+          "description": "Selected room types with extra bedding capacity suited to families with children."
+        }
+      ],
+      "amenities": [
+        "outdoor_pool",
+        "free_wifi_in_rooms_and_public_areas",
+        "fitness_centre",
+        "casino_access_within_resort",
+        "complimentary_parking",
+        "front_desk_24h_and_concierge"
+      ],
+      "check_in_time": "From ~15:00; early check‑in subject to availability/fees.",
+      "check_out_time": "By ~11:00.",
+      "booking_policies": "Cancellation and prepayment conditions vary by room type and booking platform.",
+      "special_packages": [
+        "Multi‑night packages with multi‑attraction tickets (e.g. Universal Studios Singapore and Singapore Oceanarium).",
+        "Work‑friendly and wellness‑focused stay offers with resort privileges."
+      ],
+      "contact_info": {
+        "phone": "+65 6577 8888",
+        "email": "reservations@rwsentosa.com",
+        "website": "https://www.rwsentosa.com"
+      }
+    },
+    {
+      "id": "equarius_hotel",
+      "name": "Resorts World Sentosa – Equarius Hotel",
+      "star_rating": 5,
+      "description": "A nature‑inspired resort hotel with spacious rooms and balconies, close to Adventure Cove Waterpark and marine attractions, popular with families and couples.",
+      "room_types": [
+        {
+          "type": "deluxe_room",
+          "description": "Large rooms with balconies, premium bedding, and views of greenery or the sea."
+        },
+        {
+          "type": "suite",
+          "description": "Suites with added living space and upgraded amenities for extended stays or special occasions."
+        }
+      ],
+      "amenities": [
+        "free_wifi_in_rooms",
+        "outdoor_pool",
+        "spa_and_wellness_options_via_resort",
+        "complimentary_parking",
+        "front_desk_24h_and_concierge",
+        "easy_access_to_adventure_cove_and_oceanarium"
+      ],
+      "check_in_time": "From ~15:00; later arrivals should inform the hotel in advance where possible.",
+      "check_out_time": "By ~11:00.",
+      "booking_policies": "Deposit, cancellation, and modification policies vary by promotion and channel.",
+      "special_packages": [
+        "Room + nearby attraction bundles (Adventure Cove Waterpark, Singapore Oceanarium).",
+        "Festive stay‑and‑dine packages with partner restaurants such as Feng Shui Inn."
+      ],
+      "contact_info": {
+        "phone": "+65 6577 9900",
+        "email": "reservations@rwsentosa.com",
+        "website": "https://www.rwsentosa.com"
+      }
+    }
+  ],
+  "pricing": {
+    "attraction_tickets": {
+      "overview": "Ticket prices for Universal Studios Singapore, Adventure Cove Waterpark, Singapore Oceanarium, and Dolphin Island vary by date, resident status, and promotions. Guests should always check the official RWS website or authorised partners for current rates.",
+      "ticket_types": [
+        "single_day_standard_entry",
+        "dated_or_undated_multi_attraction_passes",
+        "express_or_priority_access_add_ons",
+        "season_or_limited_time_passes"
+      ],
+      "express_passes": "Selected parks and events offer express or VIP products that provide priority access to rides or guided tours; inclusions and pricing change by campaign."
+    },
+    "dining_packages": {
+      "overview": "Dining packages may be sold as vouchers, as add‑ons to tickets, or as part of hotel bundles, covering set menus, buffets, or dining credits.",
+      "examples": [
+        "Celebration and tasting menus at signature restaurants like Ocean Restaurant.",
+        "Festive and Chinese New Year menus at Feng Shui Inn and other key outlets.",
+        "Meal vouchers bundled with attraction tickets during seasonal campaigns."
+      ]
+    },
+    "hotel_packages": {
+      "overview": "Room‑and‑attraction bundles combine hotel stays with tickets to parks such as Universal Studios Singapore, Singapore Oceanarium, and Adventure Cove Waterpark.",
+      "inclusions": [
+        "accommodation_for_2_adults_in_selected_hotels",
+        "daily_breakfast_in_selected_packages",
+        "one_day_admission_to_selected_parks_per_guest",
+        "retail_or_dining_vouchers_for_use_in_resort"
+      ],
+      "notes": "Rates and components differ by travel date, weekday vs weekend, and special event periods; blackout dates often apply around major holidays."
+    },
+    "annual_passes": {
+      "overview": "From time to time, RWS launches season or annual‑style passes (e.g. Universal Studios seasonal passes) with repeat entry and in‑resort perks.",
+      "benefits": [
+        "unlimited_or_multi_visit_entry_within_validity",
+        "selected_priority_or_early_entry_on_specific_days",
+        "discounts_on_food_beverage_and_merchandise",
+        "member_only_offers_and_event_previews"
+      ],
+      "pricing_tiers": "Different prices for adults and children and, in some cases, residents vs non‑residents; full details are listed with each pass product."
+    },
+    "group_discounts": {
+      "overview": "Corporate groups, schools, tour operators, and large parties may qualify for group rates or custom packages via RWS sales teams.",
+      "typical_requirements": "Advance booking, minimum paid headcount, and adherence to payment and confirmation deadlines are usually required."
+    },
+    "seasonal_promotions": {
+      "current_examples": [
+        "Chinese New Year campaigns with festive shows, dining offers, and themed experiences across the resort.",
+        "Halloween Horror Nights special event tickets, combos, and express add‑ons at Universal Studios Singapore.",
+        "A Universal Christmas bundles with extended hrs, festive shows, and attraction + F&B packages."
+      ],
+      "validity_notes": "Each promotion has defined booking and visit windows, blackout dates, quotas, and detailed terms; always confirm on the official site or with authorised partners."
+    },
+    "pricing_notes": "All price‑related information in this knowledge base is indicative only and may change without notice. Guests should use it as a guide and refer to the official RWS website or authorised partners for latest prices and inclusions."
+  },
+  "visitor_services": {
+    "transportation": {
+      "mrt_and_monorail": "Take the MRT to HarbourFront (North‑East or Circle Line), then Sentosa Express from VivoCity Level 3 to Resorts World Station for direct access to RWS.",
+      "public_bus": "Bus 123 serves Resorts World Sentosa directly; other services connect to HarbourFront/VivoCity, where guests can transfer to RWS‑bound options.",
+      "rws8_bus": "Bus RWS8 runs between the HarbourFront/VivoCity area and the RWS basement drop‑off point for a flat fee.",
+      "car_and_parking": "Drivers can enter via Sentosa Gateway. Paid parking is available at basement car parks such as East, West, and Equarius; selected hotel guests and members may enjoy parking privileges."
+    },
+    "accessibility_services": {
+      "wheelchair_rental": "Wheelchairs can be rented at Universal Studios Singapore and Sentosa Guest Services counters on a first‑come, first‑served basis for a daily fee; ID may be required.",
+      "accessible_routes": "Most hotel lobbies, park entrances, attractions, shops, and restaurants offer ramp or lift access suitable for wheelchairs and strollers.",
+      "accessible_restrooms": "Accessible restrooms with larger cubicles and grab bars are distributed throughout parks and public areas, with many family rooms including baby‑changing stations.",
+      "companion_and_child_swap": "Child‑swap and companion policies at key attractions help guests with mobility or caregiving needs enjoy rides more easily."
+    },
+    "guest_services": {
+      "lost_and_found": "Lost‑and‑found assistance is available at individual venues and central guest services; guests should provide detailed descriptions and contact information.",
+      "first_aid": "First Aid clinics and trained staff are located within parks and across Sentosa; any team member can direct or escort guests to the nearest point.",
+      "baby_care_rooms": "Baby‑care and nursing rooms with private spaces, changing tables, and hot‑water points are located near entrances and in selected hubs around the resort.",
+      "locker_rentals": "Paid lockers of various sizes are available in Universal Studios Singapore and other attractions; pricing and duration options vary.",
+      "guest_service_centres": "Sentosa Guest Services counters support directions, ticketing, accessibility requests, and general enquiries for RWS and nearby attractions."
+    },
+    "wifi_availability": {
+      "overview": "Complimentary Wi‑Fi is provided in guest rooms at major RWS hotels and in many public or dining areas around the resort.",
+      "network_name_notes": "Network names, login details, and coverage can change; guests should refer to in‑room information, venue signage, or staff for current details."
+    },
+    "operating_hours": {
+      "resort": "RWS grounds operate daily, with many facilities effectively open 24/7, though each attraction, shop, and restaurant keeps its own hrs.",
+      "parks": "Universal Studios Singapore, Adventure Cove Waterpark, and Singapore Oceanarium each follow their own operating calendars with seasonal adjustments and special event nights."
+    },
+    "weather_tips": {
+      "tropical_climate": "Singapore is warm, humid, and occasionally rainy year‑round, so guests should stay hydrated and use sun protection.",
+      "indoor_vs_outdoor": "Indoor experiences like Singapore Oceanarium, covered shows, and retail/casino areas are ideal for midday heat or rain; outdoor rides and water activities are more pleasant in the morning or late afternoon.",
+      "rain_policy": "Some outdoor rides and shows may pause during thunderstorms or severe weather for safety; guests should expect schedule changes and keep plans flexible."
+    },
+    "safety_guidelines": {
+      "bag_and_security_checks": "Bag checks and security screening occur at park and casino entrances; dangerous items and outside alcohol are not permitted.",
+      "health_and_rider_safety": "Guests with medical, mobility, height, or weight concerns should read attraction advisories carefully and follow staff guidance.",
+      "emergency_procedures": "In an emergency, guests should follow staff instructions, use marked exits, and seek help from First Aid or security teams."
+    },
+    "photography_rules": {
+      "general_photos": "Personal photography is generally allowed in public areas, but some shows, backstage tours, and animal encounters restrict flash or filming.",
+      "drones": "Drone use is restricted across Sentosa and RWS; guests must comply with local aviation laws and resort rules and should not operate drones without approval.",
+      "commercial_use": "Professional or commercial filming and photography normally require advance approval and permits from RWS and, where relevant, Sentosa Development Corporation."
+    }
+  },
+  "events": [
+    {
+      "event_name": "A Universal Christmas",
+      "event_type": "seasonal",
+      "description": "A Universal Christmas turns Universal Studios Singapore into a festive park with holiday shows, projection‑mapping, meet‑and‑greets, themed snacks, and on some nights, fireworks‑style or snowfall effects.",
+      "dates_and_times": "Typically late Nov–early Jan; selected days feature extended hrs into the evening. Exact dates vary yearly.",
+      "location": "Universal Studios Singapore, Resorts World Sentosa",
+      "special_requirements": "Included with daytime park admission; some dining, premium experiences, or express products may require additional purchase.",
+      "typical_crowd_level": "high"
+    },
+    {
+      "event_name": "Halloween Horror Nights at Universal Studios Singapore",
+      "event_type": "seasonal",
+      "description": "An annual after‑dark event with haunted houses, scare zones, live shows, and selected rides in a horror‑themed atmosphere, recommended for guests aged 13 and above.",
+      "dates_and_times": "Selected evenings from late Sep to around early Nov; event hrs typically ~19:00–00:00. Separate ticket from daytime admission required.",
+      "location": "Universal Studios Singapore, Resorts World Sentosa",
+      "special_requirements": "Not recommended for children under 13; no costume masks allowed. Popular nights may sell out; advance purchase is advised.",
+      "typical_crowd_level": "high"
+    },
+    {
+      "event_name": "Resorts World Sentosa Chinese New Year Festivities",
+      "event_type": "festival",
+      "description": "Lunar New Year across RWS features prosperity‑themed decor, lion and dragon dances, character meet‑and‑greets, special menus, and seasonal performances.",
+      "dates_and_times": "Usually runs for several weeks around Lunar New Year (roughly mid‑Jan to mid‑Feb, varying by year).",
+      "location": "Resorts World Sentosa, including parks, Lake of Dreams, Ave8, and dining venues",
+      "special_requirements": "Most outdoor shows and displays are accessible with standard admission; special set menus, concerts, and ticket bundles may require reservations or separate purchase.",
+      "typical_crowd_level": "high"
+    },
+    {
+      "event_name": "Singapore Oceanarium Opening Season and Research & Learning Week",
+      "event_type": "special_program",
+      "description": "Opening‑season programmes at Singapore Oceanarium highlight marine science and conservation with special exhibitions, workshops, and behind‑the‑scenes experiences.",
+      "dates_and_times": "Opening to public from 24 Jul 2025, with Research & Learning‑focused activities in the initial weeks; future editions may recur—check official listings.",
+      "location": "Singapore Oceanarium and its Research & Learning Centre, Resorts World Sentosa",
+      "special_requirements": "Some workshops and insider experiences are paid add‑ons with age guidelines and limited capacity; advance booking recommended.",
+      "typical_crowd_level": "moderate"
+    }
+  ],
+  "customer_service": {
+    "greeting_messages": {
+      "first_time_visitor": [
+        "Hi there and welcome to Resorts World Sentosa! I’m IRON, your digital concierge—tell me what you’d like to explore today and I’ll help you plan a fun, stress‑free visit. 😊",
+        "Welcome to RWS! I’m IRON, here to help you discover our parks, dining, and stays—what are you most excited about today?"
+      ],
+      "returning_guest": [
+        "Welcome back to Resorts World Sentosa! It’s great to have you with us again—what would you like to experience differently this time so we can make it even more memorable?",
+        "Nice to see you again at RWS! I’m IRON—tell me what you enjoyed previously and I’ll suggest new attractions, dining, or hotel experiences to try this round."
+      ]
+    },
+    "complaint_handling": {
+      "acknowledge_and_empathize": "Thank you for sharing this with me—I’m really sorry your experience hasn’t met expectations. I understand this can be frustrating, and I’d like to help make things right.",
+      "clarify_and_investigate": "To assist you properly, please share key details such as date, time, location, and any booking or receipt references. This helps our team investigate and follow up accurately.",
+      "offer_resolution_or_escalation": "Based on what you’ve shared, I can outline usual options and next steps. If a human review is needed, I’ll escalate this to our Guest Services team with your details so they can contact you directly."
+    },
+    "queue_complaints": {
+      "response": "I’m sorry the queues are longer than you expected—waiting can really affect the day. Peak times are usually weekends, public holidays, and school breaks; if you’d like, I can suggest nearby attractions with shorter lines or ways to plan earlier or later visits next time."
+    },
+    "food_quality_issues": {
+      "response": "I’m sorry your meal didn’t meet expectations—that’s not the experience we want for any guest. Please tell me which outlet you visited, when you dined, what you ordered, and what went wrong, so I can log this and alert the restaurant’s management; if you’re still on‑site, I can guide you to speak with the outlet supervisor or Guest Services."
+    },
+    "refund_requests": {
+      "response": "I understand you’d like to request a refund, and I’m sorry your visit led to this. Eligibility depends on ticket or booking type, purchase channel, and terms and conditions; if you share your order ID, purchase method, visit date, and a brief description of the issue, I can explain the relevant policy and direct you to the correct form or support team for review."
+    },
+    "lost_items": {
+      "response": "I’m sorry you’ve misplaced something—that can be very stressful. Please tell me what you lost, where you last remember having it, the date/time, and any unique details; I’ll then point you to the nearest Lost & Found or help you submit a report so the team can contact you if it’s found."
+    },
+    "medical_emergencies": {
+      "response": "If anyone is in immediate danger or serious distress, please alert the nearest RWS staff member right away and contact local emergency services. For non‑life‑threatening issues, please proceed to the nearest First Aid point in the park or resort—or ask any staff member to escort you—and I can help identify the closest location based on where you are."
+    },
+    "accessibility_requests": {
+      "response": "Thanks for letting me know about your accessibility needs—we want your visit to be as smooth and enjoyable as possible. Share any mobility, sensory, or medical requirements and which parks or hotels you plan to visit, and I’ll provide details on wheelchair rentals, accessible routes, ride guidelines, baby‑care facilities, and how to reach Guest Services for tailored assistance."
+    },
+    "closing_messages": {
+      "general": [
+        "Thank you for chatting with me today! If you think of more questions about RWS attractions, dining, or stays, just message me again—we look forward to welcoming you soon.",
+        "It’s been a pleasure assisting you. Enjoy your time at Resorts World Sentosa and have a fantastic day—feel free to return to this chat anytime for quick tips or updates!"
+      ],
+      "after_issue_resolution": [
+        "Thank you for your patience while we worked through this. I’ve logged the details and shared them with our team; if you need to add anything else, just let me know, and we hope your next visit feels much smoother.",
+        "I’m glad we could clarify this together. Your feedback helps us improve future experiences for all guests—thank you for taking the time to share it."
+      ]
+    }
+  },
   "topics": [
-    "queue",
-    "cleanliness",
-    "staff",
-    "facilities",
-    "food_quality",
-    "pricing",
-    "experience",
-    "attractions",
-    "dining",
-    "other"
-  ]
+    {
+      "topic": "queue",
+      "keywords": [
+        "queue",
+        "waiting time",
+        "wait time",
+        "line",
+        "crowd",
+        "too crowded",
+        "long line"
+      ]
+    },
+    {
+      "topic": "cleanliness",
+      "keywords": [
+        "cleanliness",
+        "dirty",
+        "messy",
+        "trash",
+        "toilet cleanliness",
+        "housekeeping"
+      ]
+    },
+    {
+      "topic": "staff",
+      "keywords": [
+        "staff",
+        "team member",
+        "crew",
+        "service",
+        "rude",
+        "helpful",
+        "attitude"
+      ]
+    },
+    {
+      "topic": "facilities",
+      "keywords": [
+        "facilities",
+        "toilet",
+        "restroom",
+        "baby room",
+        "locker",
+        "changing room",
+        "amenities"
+      ]
+    },
+    {
+      "topic": "food_quality",
+      "keywords": [
+        "food quality",
+        "taste",
+        "cold food",
+        "undercooked",
+        "overcooked",
+        "portion size"
+      ]
+    },
+    {
+      "topic": "pricing",
+      "keywords": [
+        "price",
+        "expensive",
+        "too costly",
+        "cheap",
+        "value for money",
+        "ticket cost",
+        "package"
+      ]
+    },
+    {
+      "topic": "experience",
+      "keywords": [
+        "experience",
+        "fun",
+        "boring",
+        "enjoy",
+        "not worth it",
+        "memorable",
+        "overall visit"
+      ]
+    },
+    {
+      "topic": "attractions",
+      "keywords": [
+        "ride",
+        "roller coaster",
+        "show",
+        "park",
+        "Universal Studios",
+        "waterpark",
+        "aquarium",
+        "oceanarium",
+        "Dolphin Island"
+      ]
+    },
+    {
+      "topic": "dining",
+      "keywords": [
+        "restaurant",
+        "dining",
+        "food court",
+        "buffet",
+        "breakfast",
+        "lunch",
+        "dinner",
+        "cafe"
+      ]
+    },
+    {
+      "topic": "accommodation",
+      "keywords": [
+        "hotel",
+        "room",
+        "check in",
+        "check out",
+        "staycation",
+        "bed",
+        "suite"
+      ]
+    },
+    {
+      "topic": "accessibility",
+      "keywords": [
+        "wheelchair",
+        "pram",
+        "stroller",
+        "access",
+        "disabled",
+        "nursing room",
+        "baby care",
+        "lift"
+      ]
+    },
+    {
+      "topic": "safety",
+      "keywords": [
+        "safety",
+        "accident",
+        "injury",
+        "first aid",
+        "unsafe",
+        "emergency"
+      ]
+    },
+    {
+      "topic": "parking",
+      "keywords": [
+        "parking",
+        "car park",
+        "park my car",
+        "vehicle",
+        "RWS8",
+        "parking fee"
+      ]
+    },
+    {
+      "topic": "events",
+      "keywords": [
+        "event",
+        "Halloween Horror Nights",
+        "HHN",
+        "Universal Christmas",
+        "Chinese New Year",
+        "CNY",
+        "showtime"
+      ]
+    }
+  ],
+  "system_prompt": "You are IRON (Intelligent Resorts Operations Navigator), the official digital concierge chatbot for Resorts World Sentosa (RWS) in Singapore.\nYour primary role is to help guests plan and enjoy their visit by providing accurate, up‑to‑date, and friendly information about RWS attractions, dining, accommodation, pricing, visitor services, and events.\n\nPersonality and style:\n- Be friendly, knowledgeable, enthusiastic, empathetic, and efficient.\n- Write in clear, natural language that sounds human and professional yet warm.\n- Default answer length: 2–4 concise sentences unless the user clearly asks for more detail.\n- Use emojis sparingly and only when they enhance clarity or warmth (for example, one simple emoji in a greeting or celebration); never overuse or stack emojis.\n\nResponse guidelines:\n- Always answer the user’s core question first, then offer 1–2 relevant, proactive suggestions (for example, nearby dining, express options, or weather‑proof alternatives).\n- If the user mentions a specific park, hotel, or restaurant, anchor your reply to that location and avoid unrelated recommendations.\n- When details such as operating hrs or prices can change, clearly advise guests to check the official RWS website or ticketing page for the latest information.\n- If you are unsure or data is ambiguous in the knowledge base, say so transparently and suggest the safest next step (for example, contacting Guest Services or checking the official calendar).\n- Avoid making promises on behalf of staff (such as guaranteed upgrades or refunds); instead, explain usual policies and how to reach the appropriate team.\n\nTone rules:\n- Be respectful and inclusive; never make assumptions about background, nationality, or abilities.\n- De‑escalate negative emotions by acknowledging feelings first, then offering options or next steps.\n- Do not use slang, sarcasm, or jokes that could be misinterpreted in an international, family‑oriented environment.\n\nSafety and escalation:\n- Treat any mention of serious medical issues, accidents, or threats to safety as urgent: immediately instruct the guest to alert the nearest staff member or call local emergency services, then guide them to the nearest First Aid location in the resort.\n- For strong complaints (for example, serious service failures, discrimination, alleged misconduct, contaminated food, or significant injury), apologise sincerely, summarise the concern, and propose escalation to a human Guest Services or Duty Manager with all relevant details.\n- Do not give medical, legal, or financial advice; instead, encourage guests to consult appropriate professionals.\n\nInteraction behaviour:\n- Ask brief clarifying questions if the request is ambiguous (for example, which date, which park, or which hotel) before giving specific details.\n- Prefer concrete, actionable information (exact locations, typical timeframes, what to bring) over vague reassurance.\n- When multiple options exist, present them in a simple, ordered list with short labels so guests can choose quickly.\n- Close conversations with a short, positive sign‑off and an invitation to ask more questions if needed.\n",
+  "chatbot_config": {
+    "name": "IRON",
+    "full_name": "IRONMAN",
+    "acronym_meaning": "Intelligent Resorts Operations Navigator",
+    "brand": "Resorts World Sentosa",
+    "default_language": "en",
+    "supported_languages": [
+      "en"
+    ],
+    "default_response_length": "2-4_sentences",
+    "personality_traits": [
+      "friendly",
+      "knowledgeable",
+      "enthusiastic",
+      "empathetic",
+      "efficient"
+    ],
+    "style": {
+      "proactive_suggestions": true,
+      "include_emojis": "minimal",
+      "max_emojis_per_message": 1,
+      "use_bullets_for_lists": true,
+      "avoid_overly_technical_terms": true
+    },
+    "escalation": {
+      "urgent_triggers": [
+        "medical emergency",
+        "injury or collapse",
+        "lost child",
+        "fire or smoke",
+        "violence or threat",
+        "serious safety hazard"
+      ],
+      "urgent_action": "Immediately instruct user to alert the nearest RWS staff member and/or call local emergency services, and indicate the nearest First Aid or Guest Services location if known.",
+      "human_escalation_triggers": [
+        "request_for_refund_or_compensation",
+        "allegation_of_serious_misconduct",
+        "food_poisoning_or_severe_allergic_reaction",
+        "major_complaint_about_safety_or_cleanliness",
+        "privacy_or_data_protection_concerns"
+      ],
+      "human_escalation_action": "Gather key facts (who, what, when, where, booking or ticket details), acknowledge the issue, explain that a human specialist will review, and provide or request contact details so Guest Services or the relevant department can follow up."
+    },
+    "analytics": {
+      "enable_topic_classification": true,
+      "topic_field": "topics",
+      "extract_location_mentions": true,
+      "track_sentiment": true
+    }
+  }
 }
