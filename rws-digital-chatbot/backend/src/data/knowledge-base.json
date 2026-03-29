@@ -1,0 +1,87 @@
+{
+  "attractions": [
+    {
+      "id": 1,
+      "name": "Universal Studios Singapore",
+      "type": "theme_park",
+      "description": "A world-class theme park featuring 7 themed lands with exciting attractions and entertainment",
+      "location": "Universal Studios",
+      "opening_hours": "10:00 AM - 8:00 PM",
+      "typical_queue_time": "45 mins",
+      "ar_experience": "Spider-Man Ambush"
+    },
+    {
+      "id": 2,
+      "name": "S.E.A. Aquarium",
+      "type": "aquarium",
+      "description": "One of the world's largest aquariums with over 40,000 animals from 800 species",
+      "location": "Sentosa",
+      "opening_hours": "10:00 AM - 7:00 PM",
+      "typical_queue_time": "20 mins",
+      "ar_experience": "Marine Life AR Explorer"
+    },
+    {
+      "id": 3,
+      "name": "Adventure Cove Waterpark",
+      "type": "waterpark",
+      "description": "Southeast Asia's only integrated waterpark with thrilling water slides and attractions",
+      "location": "Sentosa",
+      "opening_hours": "10:00 AM - 6:00 PM",
+      "typical_queue_time": "30 mins",
+      "ar_experience": "Wave Simulator AR"
+    },
+    {
+      "id": 4,
+      "name": "Merlion Park",
+      "type": "landmark",
+      "description": "Iconic Merlion symbol of Singapore located on Sentosa Island",
+      "location": "Sentosa",
+      "opening_hours": "24/7",
+      "typical_queue_time": "10 mins",
+      "ar_experience": "Merlion History AR"
+    },
+    {
+      "id": 5,
+      "name": "Skyline Luge",
+      "type": "adventure",
+      "description": "Asia's only cable car and gravity-fed track luge ride with scenic views",
+      "location": "Sentosa",
+      "opening_hours": "11:00 AM - 7:00 PM",
+      "typical_queue_time": "25 mins",
+      "ar_experience": "Track Preview AR"
+    },
+    {
+      "id": 6,
+      "name": "Burger King",
+      "type": "dining",
+      "description": "Fast food restaurant located at main dining area",
+      "location": "Central Hub",
+      "opening_hours": "10:00 AM - 10:00 PM",
+      "typical_wait_time": "15 mins",
+      "menu_highlights": "Flame-grilled burgers, chicken fries"
+    },
+    {
+      "id": 7,
+      "name": "Starbucks Sentosa",
+      "type": "dining",
+      "description": "Coffee and beverage café with comfortable seating",
+      "location": "Entertainment District",
+      "opening_hours": "9:00 AM - 10:00 PM",
+      "typical_wait_time": "5 mins",
+      "menu_highlights": "Coffee, pastries, refreshments"
+    }
+  ],
+  "system_prompt": "You are IRON, an AI assistant for Resorts World Sentosa. You are friendly, knowledgeable, and enthusiastic. You help visitors plan their day at RWS, answer questions about attractions, dining, and facilities. When users ask about specific attractions, provide helpful information. When users mention problems (long queues, cleanliness issues, staff), listen empathetically and acknowledge their feedback. Keep responses concise and helpful.",
+  "topics": [
+    "queue",
+    "cleanliness",
+    "staff",
+    "facilities",
+    "food_quality",
+    "pricing",
+    "experience",
+    "attractions",
+    "dining",
+    "other"
+  ]
+}

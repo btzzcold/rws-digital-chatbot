@@ -1,0 +1,56 @@
+.iron-man-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.1) 0%, rgba(255, 100, 0, 0.05) 100%);
+  transition: all 0.3s ease;
+}
+
+.avatar-svg {
+  filter: drop-shadow(0 0 10px rgba(255, 100, 0, 0.3));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.thinking-spinner {
+  position: absolute;
+  font-size: 48px;
+  top: -30px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .iron-man-avatar {
+    padding: 15px;
+  }
+
+  .avatar-svg {
+    width: 150px;
+    height: 180px;
+  }
+
+  .thinking-spinner {
+    font-size: 36px;
+    top: -20px;
+  }
+}
