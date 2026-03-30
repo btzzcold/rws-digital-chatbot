@@ -2,9 +2,19 @@ import React, { useState, useRef, useEffect } from 'react';
 import './Chat.css';
 
 const MessageBubble = ({ message, sender, timestamp }) => {
+  // Format message: convert \n to <br> for proper paragraph display
+  const formatMessage = (text) => {
+    return text.split('\n').map((line, i, arr) => (
+      <React.Fragment key={i}>
+        {line}
+        {i < arr.length - 1 && <br />}
+      </React.Fragment>
+    ));
+  };
+
   return (
     <div className={`message-bubble ${sender}`}>
-      <div className="message-content">{message}</div>
+      <div className="message-content">{formatMessage(message)}</div>
       <div className="message-time">{timestamp}</div>
     </div>
   );
