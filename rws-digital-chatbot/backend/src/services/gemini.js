@@ -144,7 +144,7 @@ async function chat(userMessage, conversationHistory = []) {
       messages: messages,
       max_tokens: 1024,  // High limit to prevent cutoff; system prompt enforces brevity
       temperature: 0.6,
-      stop: ['<|end_of_sentence|>', '\n\n\n\n', '\n\n---'], // Stop on special tokens or excessive newlines
+      stop: ['\n\n\n\n', '\n\n---'], // Stop on excessive newlines (Gemma 3 doesn't use special tokens)
     });
 
     // Extract and clean response
