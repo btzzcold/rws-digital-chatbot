@@ -2,6 +2,8 @@
   "name": "rws-chatbot-frontend",
   "private": true,
   "version": "1.0.0",
+  "description": "Interactive chatbot interface with Iron Man avatar for RWS",
+  "author": "huang yuhan",
   "type": "module",
   "scripts": {
     "dev": "vite",

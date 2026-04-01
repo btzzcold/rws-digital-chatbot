@@ -1,15 +1,15 @@
 {
   "name": "rws-chatbot-backend",
   "version": "1.0.0",
-  "description": "RWS Digital Chatbot Backend",
+  "description": "Backend API for RWS chatbot with LM Studio integration and MySQL storage",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["chatbot", "rws", "express", "lm-studio"],
+  "author": "huang yuhan",
+  "license": "MIT",
   "dependencies": {
     "express": "^4.18.2",
     "cors": "^2.8.5",

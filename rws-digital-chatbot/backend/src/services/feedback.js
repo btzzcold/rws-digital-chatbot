@@ -1,7 +1,8 @@
 const db = require('../db/db');
-const { knowledgeBase } = require('./gemini');
+const { knowledgeBase } = require('./chat-service');
 
-// Simple sentiment analysis using keyword matching
+// Sentiment analysis using keyword matching
+// TODO: Consider using a more sophisticated NLP library for better accuracy
 function analyzeSentiment(message) {
   const message_lower = message.toLowerCase();
 
@@ -17,7 +18,7 @@ function analyzeSentiment(message) {
   return 'neutral';
 }
 
-// Extract topic from message
+// Extract topic based on keywords
 function extractTopic(message) {
   const message_lower = message.toLowerCase();
 
@@ -41,7 +42,7 @@ function extractTopic(message) {
   return 'other';
 }
 
-// Extract location from message
+// Try to identify location mentioned
 function extractLocation(message) {
   const message_lower = message.toLowerCase();
 
@@ -59,7 +60,6 @@ function extractLocation(message) {
   return 'general';
 }
 
-// Store feedback in database
 async function storeFeedback(message, sessionId) {
   try {
     const sentiment = analyzeSentiment(message);
@@ -89,7 +89,6 @@ async function storeFeedback(message, sessionId) {
   }
 }
 
-// Get analytics data
 async function getAnalytics(timeRange = 'last_hour') {
   try {
     // Determine time filter

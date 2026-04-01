@@ -593,7 +593,10 @@
       "offer_resolution_or_escalation": "Based on what you’ve shared, I can outline usual options and next steps. If a human review is needed, I’ll escalate this to our Guest Services team with your details so they can contact you directly."
     },
     "queue_complaints": {
-      "response": "I’m sorry the queues are longer than you expected—waiting can really affect the day. Peak times are usually weekends, public holidays, and school breaks; if you’d like, I can suggest nearby attractions with shorter lines or ways to plan earlier or later visits next time."
+      "response": "I'm sorry the queues are longer than you expected—waiting can really affect the day. Peak times are usually weekends, public holidays, and school breaks; if you'd like, I can suggest nearby attractions with shorter lines or ways to plan earlier or later visits next time."
+    },
+    "cleanliness_complaints": {
+      "response": "I've logged this issue and immediately alerted our facilities team—they'll prioritize this right away to get it cleaned. Thank you for bringing this to our attention, and I apologize for the inconvenience."
     },
     "food_quality_issues": {
       "response": "I’m sorry your meal didn’t meet expectations—that’s not the experience we want for any guest. Please tell me which outlet you visited, when you dined, what you ordered, and what went wrong, so I can log this and alert the restaurant’s management; if you’re still on‑site, I can guide you to speak with the outlet supervisor or Guest Services."

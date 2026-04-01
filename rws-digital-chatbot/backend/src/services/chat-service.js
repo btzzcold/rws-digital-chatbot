@@ -3,7 +3,7 @@ const config = require('../config');
 const fs = require('fs');
 const path = require('path');
 
-// Initialize OpenAI client pointing to LM Studio
+// Initialize LM Studio client
 const client = new OpenAI({
   baseURL: config.lmStudio.baseUrl,
   apiKey: config.lmStudio.apiKey,
@@ -13,19 +13,19 @@ const client = new OpenAI({
 const knowledgeBasePath = path.join(__dirname, '../data/knowledge-base.json');
 const knowledgeBase = JSON.parse(fs.readFileSync(knowledgeBasePath, 'utf8'));
 
-// Helper function: Match attractions based on keywords in user message
+// Match attractions based on keywords in message
 function getRelevantAttractions(userMessage) {
   if (!userMessage) return [];
   
   const messageLower = userMessage.toLowerCase();
   
-  // Keyword mapping for each attraction
   const attractionKeywords = {
     'universal_studios_singapore': ['universal', 'studios', 'uss', 'theme park', 'rides', 'roller coaster', 'coaster'],
     'adventure_cove_waterpark': ['adventure cove', 'waterpark', 'water park', 'slides', 'wave pool', 'lazy river', 'swimming'],
     'singapore_oceanarium': ['oceanarium', 'aquarium', 'sea', 'marine', 'fish', 'ocean', 's.e.a'],
     'dolphin_island': ['dolphin', 'dolphins', 'dolphin island', 'encounter', 'animal'],
     'skyline_luge': ['luge', 'skyline', 'cable car', 'gravity', 'sky luge']
+    // TODO: add more keyword mappings as knowledge base grows
   };
   
   const relevantAttractions = [];
@@ -39,13 +39,41 @@ function getRelevantAttractions(userMessage) {
     }
   });
   
-  // Return up to 3 most relevant attractions
   return relevantAttractions.slice(0, 3);
 }
 
-// Build system prompt with smart attraction loading
+// Detect complaint type from user message
+function detectComplaintType(userMessage) {
+  if (!userMessage) return null;
+  
+  const messageLower = userMessage.toLowerCase();
+  
+  const complaintKeywords = {
+    cleanliness: ['dirty', 'trash', 'messy', 'overflowing', 'bin', 'garbage', 'clean', 'hygiene', 'litter', 'rubbish', 'filthy', 'unclean', 'stinks', 'smell'],
+    queue: ['queue', 'wait', 'waiting', 'line', 'long wait', 'slow', 'crowded'],
+    food_quality: ['food', 'meal', 'taste', 'burger', 'dining', 'restaurant', 'ate', 'ordered', 'cold food', 'bad food'],
+    medical: ['emergency', 'injury', 'hurt', 'medical', 'ambulance', 'doctor', 'collapse', 'unconscious'],
+    lost_items: ['lost', 'missing', 'can\'t find', 'left behind', 'forgot'],
+    refund: ['refund', 'money back', 'compensation', 'reimburse'],
+    accessibility: ['wheelchair', 'accessible', 'disability', 'mobility', 'special needs']
+  };
+  
+  const negativeKeywords = ['bad', 'terrible', 'awful', 'hate', 'poor', 'horrible', 'disgusting', 'frustrated', 'angry', 'disappointed', 'gross', 'unacceptable', 'ruins'];
+  const hasNegativeSentiment = negativeKeywords.some(kw => messageLower.includes(kw));
+  
+  for (const [type, keywords] of Object.entries(complaintKeywords)) {
+    if (keywords.some(kw => messageLower.includes(kw))) {
+      if (hasNegativeSentiment || type === 'medical' || type === 'lost_items' || type === 'refund') {
+        return type;
+      }
+    }
+  }
+  
+  return null;
+}
+
+// Build system prompt with context based on user message
 function buildSystemPrompt(userMessage = '') {
-  // Condensed system prompt
   const corePrompt = `You are IRON (Intelligent Resorts Operations Navigator), the official digital concierge for Resorts World Sentosa (RWS).
 
 Core role: Help guests plan visits by providing accurate information about RWS attractions, dining, accommodation, pricing, services, and events.
@@ -75,7 +103,36 @@ Output rules:
 - Remove all model-specific tokens from your response before returning it.
 - Keep responses CONCISE - prioritize brevity over completeness.`;
 
-  // Smart attraction loading: Only include relevant attractions based on user query
+  let additionalContext = '';
+
+  // Check for complaint and add relevant template
+  const complaintType = detectComplaintType(userMessage);
+  if (complaintType && knowledgeBase.customer_service) {
+    let complaintTemplate = '';
+    
+    const complaintMapping = {
+      cleanliness: 'cleanliness_complaints',
+      queue: 'queue_complaints',
+      food_quality: 'food_quality_issues',
+      medical: 'medical_emergencies',
+      lost_items: 'lost_items',
+      refund: 'refund_requests',
+      accessibility: 'accessibility_requests'
+    };
+    
+    const templateKey = complaintMapping[complaintType];
+    if (templateKey && knowledgeBase.customer_service[templateKey]) {
+      complaintTemplate = knowledgeBase.customer_service[templateKey].response;
+      
+      additionalContext += `\n\nIMPORTANT - Complaint Handling Guideline:
+The user appears to have a ${complaintType} complaint. Use this response template as guidance:
+"${complaintTemplate}"
+
+Follow this template closely while adapting it naturally to the specific situation. DO NOT ask the user to report the issue themselves - acknowledge that you are logging it and the appropriate team has been alerted.`;
+    }
+  }
+
+  // Only include relevant attractions based on query
   const relevantAttractions = getRelevantAttractions(userMessage);
   
   if (relevantAttractions.length > 0) {
@@ -83,37 +140,37 @@ Output rules:
       .map((a) => `- ${a.name} (${a.type}): ${a.description}. Location: ${a.location}`)
       .join('\n');
     
-    return `${corePrompt}\n\nRelevant attractions:\n${attractionsInfo}`;
+    additionalContext += `\n\nRelevant attractions:\n${attractionsInfo}`;
   }
   
-  return corePrompt;
+  return corePrompt + additionalContext;
 }
 
-// Comprehensive response cleaning: remove special tokens, thinking tags, and normalize formatting
+// Clean up response - remove special tokens and normalize formatting
 function cleanResponse(text) {
   if (!text) return '';
   
-  // 1. Remove all special tokens
+  // Remove special tokens
   text = text.replace(/<\|begin_of_sentence\|>/gi, '');
   text = text.replace(/<\|end_of_sentence\|>/gi, '');
-  text = text.replace(/<\|[^|]*\|>/g, ''); // Catch any other special tokens
+  text = text.replace(/<\|[^|]*\|>/g, '');
   
-  // 2. Remove thinking tags (DeepSeek R1 reasoning)
+  // Remove thinking tags that some models output
   text = text.replace(/<think>[\s\S]*?<\/think>/g, '');
   
-  // 3. Normalize whitespace
-  text = text.replace(/\n{3,}/g, '\n\n'); // Max 2 consecutive line breaks
-  text = text.replace(/[ \t]+/g, ' '); // Normalize spaces/tabs to single space
+  // Normalize whitespace
+  text = text.replace(/\n{3,}/g, '\n\n');
+  text = text.replace(/[ \t]+/g, ' ');
   text = text.trim();
   
-  // 4. Remove common meta-commentary patterns
+  // Remove meta-commentary
   text = text.replace(/I'm sorry to hear that[!.]?\s*/gi, '');
   text = text.replace(/Can't blame you[—\-–,.]?\s*/gi, '');
   
   return text;
 }
 
-// Limit conversation history to last N messages to stay within context
+// Limit history to prevent context overflow
 function limitHistory(history, maxMessages = 10) {
   if (history.length <= maxMessages) return history;
   return history.slice(-maxMessages);
@@ -121,12 +178,11 @@ function limitHistory(history, maxMessages = 10) {
 
 async function chat(userMessage, conversationHistory = []) {
   try {
-    // Build messages array in OpenAI format
     const messages = [
       { role: 'system', content: buildSystemPrompt(userMessage) }
     ];
 
-    // Add limited conversation history (converted to OpenAI format)
+    // Add conversation history
     const limitedHistory = limitHistory(conversationHistory, 10);
     for (const msg of limitedHistory) {
       messages.push({
@@ -135,24 +191,21 @@ async function chat(userMessage, conversationHistory = []) {
       });
     }
 
-    // Add current user message
     messages.push({ role: 'user', content: userMessage });
 
-    // Call LM Studio API
+    // Call LM Studio
     const response = await client.chat.completions.create({
       model: config.lmStudio.model,
       messages: messages,
-      max_tokens: 1024,  // High limit to prevent cutoff; system prompt enforces brevity
+      max_tokens: 1024,
       temperature: 0.6,
-      stop: ['\n\n\n\n', '\n\n---'], // Stop on excessive newlines (Gemma 3 doesn't use special tokens)
+      stop: ['\n\n\n\n', '\n\n---'],
     });
 
-    // Extract and clean response
     let botMessage = response.choices[0].message.content;
     
-    // If content is empty, fall back to reasoning_content but skip it (it's just thinking)
     if (!botMessage || botMessage.trim() === '') {
-      console.warn('Empty content field - model hit token limit or returned reasoning only');
+      console.warn('Empty response from model - hit token limit?');
       botMessage = "I apologize, but I need to provide a more complete response. Could you please rephrase your question?";
     }
     

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { chat } = require('../services/gemini');
+const { chat } = require('../services/chat-service');
 const { storeFeedback } = require('../services/feedback');
 
 router.post('/chat', async (req, res) => {
@@ -11,7 +11,7 @@ router.post('/chat', async (req, res) => {
       return res.status(400).json({ error: 'Message is required' });
     }
 
-    // Get response from Gemini
+    // Get response from chat service
     const result = await chat(message, history);
 
     if (!result.success) {

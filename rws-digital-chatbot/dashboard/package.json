@@ -2,6 +2,8 @@
   "name": "rws-dashboard-frontend",
   "private": true,
   "version": "1.0.0",
+  "description": "Real-time analytics dashboard for chatbot feedback and sentiment analysis",
+  "author": "huang yuhan",
   "type": "module",
   "scripts": {
     "dev": "vite",

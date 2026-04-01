@@ -1,15 +1,26 @@
-# RWS Digital Chatbot Prototype
+# RWS Digital Chatbot
 
-A complete interactive chatbot system for Resorts World Sentosa featuring an Iron Man avatar, real-time feedback analytics, and Gemini AI integration.
+An interactive chatbot system for Resorts World Sentosa with an Iron Man themed avatar and real-time analytics dashboard. Built as part of a digital transformation project.
 
-## 🚀 Quick Start
+## What's Inside
 
-### Prerequisites
-- Node.js 18+
+This is a full-stack chatbot application with three main components:
+- **Chatbot Interface** - React-based chat UI with an animated Iron Man avatar
+- **Analytics Dashboard** - Real-time feedback visualization and sentiment analysis
+- **Backend API** - Express server with LM Studio integration and MySQL storage
+
+## Prerequisites
+
+You'll need these installed:
+- Node.js (version 18 or higher)
 - MySQL Server
-- Google Gemini API Key (free at https://aistudio.google.com/)
+- LM Studio (for local AI model inference)
 
-### 1. Setup MySQL Database
+## Getting Started
+
+### 1. Database Setup
+
+First, create the MySQL database and tables:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS rws_chatbot;
@@ -41,202 +52,197 @@ CREATE TABLE IF NOT EXISTS analytics_cache (
 );
 ```
 
-### 2. Backend Setup
+### 2. Backend Configuration
 
 ```bash
 cd backend
 cp .env.example .env
-# Edit .env and add your credentials:
-# GEMINI_API_KEY=your_key_here
-# MYSQL_HOST=localhost
-# MYSQL_USER=root
-# MYSQL_PASSWORD=your_password
-# MYSQL_DATABASE=rws_chatbot
-
-npm install
-npm run dev  # Runs on http://localhost:5000
 ```
 
-### 3. Chatbot Frontend Setup
+Edit the `.env` file with your settings:
+```
+MYSQL_HOST=localhost
+MYSQL_USER=root
+MYSQL_PASSWORD=your_password_here
+MYSQL_DATABASE=rws_chatbot
+PORT=5000
+```
 
+Then install dependencies and start the server:
+```bash
+npm install
+npm run dev
+```
+
+The backend will run on http://localhost:5000
+
+### 3. Chatbot Frontend
+
+In a new terminal:
 ```bash
 cd chatbot
 npm install
-npm run dev  # Runs on http://localhost:3000
+npm run dev
 ```
 
-### 4. Dashboard Frontend Setup
+Access the chatbot at http://localhost:3000
 
+### 4. Analytics Dashboard
+
+In another terminal:
 ```bash
 cd dashboard
 npm install
-npm run dev  # Runs on http://localhost:3001
+npm run dev
 ```
 
-## 📱 Using the Application
+View analytics at http://localhost:3001
 
-### Chatbot (http://localhost:3000)
-- Ask about attractions: "What attractions are available?"
-- Ask about dining: "Tell me about dining options"
-- Report issues: "The queue at Burger King is too long"
-- The Iron Man avatar reacts to your messages with different expressions
+## How to Use
 
-### Dashboard (http://localhost:3001)
-- View sentiment breakdown in real-time
-- See top issues by category and location
-- View recent customer feedback
+### Chatbot Features
+- Ask about RWS attractions and facilities
+- Report issues or complaints
+- Get information about dining options
+- The Iron Man avatar responds with different expressions based on the conversation
+
+Example queries:
+- "What attractions are available?"
+- "Tell me about Universal Studios"
+- "The queue at the restaurant is really long"
+
+### Dashboard Features
+- See sentiment breakdown (positive/negative/neutral/mixed)
+- View top complaint categories
+- Monitor recent customer feedback
 - Auto-refreshes every 5 minutes
 
-## 🏗️ Architecture
+## Tech Stack
+
+**Frontend:** React 18 + Vite + Framer Motion (for avatar animations)  
+**Backend:** Node.js + Express  
+**AI Model:** Local inference via LM Studio (currently using Gemma 3 4B)  
+**Database:** MySQL  
+**Charts:** Recharts library
+
+## Project Structure
 
 ```
-Frontend (React)
-    ↓ HTTP/Fetch
-Backend (Express + Gemini API)
-    ↓ Query
-MySQL Database
+rws-digital-chatbot/
+├── backend/
+│   ├── src/
+│   │   ├── routes/          # API endpoints
+│   │   ├── services/        # Business logic
+│   │   ├── db/             # Database connection
+│   │   └── data/           # Knowledge base JSON
+│   └── package.json
+├── chatbot/
+│   ├── src/
+│   │   ├── components/     # Avatar and chat UI
+│   │   └── hooks/          # Custom React hooks
+│   └── package.json
+└── dashboard/
+    ├── src/
+    │   └── components/     # Analytics charts
+    └── package.json
 ```
 
-### Feedback Flow
-1. User sends message → Stored in MySQL
-2. Sentiment & Topic extracted via keyword analysis
-3. Location inferred from message content
-4. Dashboard aggregates feedback → Shows insights
+## Customization
 
-## 🎨 Features
+### Adding More Attractions
 
-- **Iron Man Avatar**: 2D SVG with Framer Motion animations (idle, thinking, speaking, happy, error states)
-- **Real-time Chat**: Conversational interface with message history
-- **AI-Powered**: Google Gemini API for natural language understanding
-- **Feedback Analytics**: Automatic sentiment analysis and categorization
-- **Mobile Optimized**: Fully responsive (<2s response times)
-- **Knowledge Base**: Pre-loaded with RWS attractions and facilities
-- **AR Integration**: Placeholder buttons linking to Figma prototypes
+Edit `backend/src/data/knowledge-base.json` and add new entries:
 
-## 📊 Dashboard Analytics
-
-- **Sentiment Breakdown**: Pie chart showing positive/negative/neutral/mixed
-- **Top Issues**: Bar chart of issue categories
-- **Recent Feedback**: Timeline of latest customer feedback
-- **Statistics**: Total messages, positive/negative counts
-- **Auto-refresh**: Updates every 5 minutes
-
-## 🔧 Customization
-
-### Add More Attractions
-
-Edit `backend/src/data/knowledge-base.json`:
 ```json
 {
   "id": 8,
-  "name": "New Attraction",
-  "description": "...",
-  "location": "...",
-  "ar_experience": "..."
+  "name": "Your New Attraction",
+  "description": "Description here",
+  "location": "Location info",
+  "ar_experience": "AR details"
 }
 ```
 
-### Modify Avatar
+### Changing Avatar Appearance
 
-Edit `chatbot/src/components/Avatar/IronManAvatar.jsx` to change:
-- Colors
-- Expressions
-- Animation timings
-- SVG shape
+The avatar is defined in `chatbot/src/components/Avatar/IronManAvatar.jsx`. You can modify:
+- Color scheme (lines 5-25)
+- SVG shapes
+- Animation states
+- Expression timings
 
-### Change Sentiment Keywords
+### Adjusting Sentiment Analysis
 
-Edit `backend/src/services/feedback.js` in `analyzeSentiment()` function to add/remove keywords
+Sentiment keywords are in `backend/src/services/feedback.js`. The `analyzeSentiment()` function uses keyword matching - you can add or modify keywords as needed.
 
-## 🐛 Troubleshooting
-
-**MySQL Connection Error**
-- Check credentials in `.env`
-- Ensure MySQL server is running
-- Verify database exists
-
-**Gemini API Error**
-- Verify API key in `.env`
-- Check rate limits (60 req/min for free tier)
-- Ensure internet connection
-
-**Frontend Not Loading**
-- Check proxy in vite.config.js
-- Ensure backend is running on port 5000
-- Clear browser cache
-
-## 📹 Demo Video Recording
-
-1. Start all three servers:
-   - Backend: `npm run dev` (port 5000)
-   - Chatbot: `npm run dev` (port 3000)
-   - Dashboard: `npm run dev` (port 3001)
-
-2. **Desktop Demo**:
-   - Open http://localhost:3000 in desktop browser
-   - Open http://localhost:3001 in another tab
-   - Send messages → show avatar reactions → show dashboard updates
-
-3. **Mobile Demo**:
-   - Open http://localhost:3000 on mobile device (use your computer's IP)
-   - Repeat chat flow
-   - Show dashboard on another device
-
-4. **Recording Tips**:
-   - Use OBS Studio or similar for screen recording
-   - Capture both windows side-by-side
-   - Test response times before recording
-   - Create a script of example conversations
-
-## 📝 API Endpoints
+## API Endpoints
 
 ### POST /api/chat
+Send a message and get a response.
+
+Request:
 ```json
 {
-  "message": "What attractions are available?",
-  "sessionId": "session_123",
-  "history": [{ "role": "user", "content": "..." }]
+  "message": "What's at Universal Studios?",
+  "sessionId": "unique_session_id",
+  "history": []
 }
 ```
 
 Response:
 ```json
 {
-  "response": "...",
+  "response": "Universal Studios Singapore features...",
   "success": true,
   "avatar_state": "speaking"
 }
 ```
 
-### GET /api/analytics?time_range=last_hour
+### GET /api/analytics
+Get aggregated analytics data.
+
+Query params: `?time_range=last_hour|last_day|last_week`
+
 Response:
 ```json
 {
   "total_messages": 45,
-  "sentiment_breakdown": { "positive": 20, "negative": 10, "neutral": 15 },
-  "top_issues": [{ "topic": "queue", "count": 8 }],
+  "sentiment_breakdown": {
+    "positive": 20,
+    "negative": 10,
+    "neutral": 15
+  },
+  "top_issues": [
+    {"topic": "queue", "count": 8}
+  ],
   "recent_feedback": [...]
 }
 ```
 
-## 🚢 Deployment (Optional)
+## Common Issues
 
-### Frontend Deployment
-```bash
-npm run build
-# Upload dist/ folder to Vercel, Netlify, or any static host
-```
+**MySQL connection errors**
+- Double check your .env credentials
+- Make sure MySQL server is running
+- Verify the database exists
 
-### Backend Deployment
-- Host on Railway, Heroku, or AWS
-- Update `.env` with production values
-- Use production MySQL instance
+**Frontend can't reach backend**
+- Backend should be on port 5000
+- Check the proxy settings in vite.config.js
+- CORS is enabled by default
 
-## 📄 License
+**LM Studio not responding**
+- Make sure LM Studio is running
+- Check that a model is loaded
+- Verify the API endpoint in backend/src/config.js
+
+## Notes
+
+- The system uses LM Studio for local AI inference instead of cloud APIs
+- Currently configured for Gemma 3 4B model but you can swap in other models
+- Feedback is automatically analyzed for sentiment and categorized
+- Session IDs track individual user conversations
+
+## License
 
 MIT
-
----
-
-**Built for**: Resorts World Sentosa Digital Transformation Project
-**Last Updated**: March 2026
